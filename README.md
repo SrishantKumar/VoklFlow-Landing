@@ -1,6 +1,6 @@
 # VoklFlow Landing
 
-[Visit the website](https://srishantkumar.github.io/VoklFlow-Landing/) · [Download VoklFlow](https://github.com/SrishantKumar/VoklFlow-Landing/releases/latest) · [Sochworks Studios](https://sochworks.site/)
+[Visit the website](https://srishantkumar.github.io/VoklFlow-Landing/) · [Download VoklFlow](https://srishantkumar.github.io/VoklFlow-Landing/#download) · [Sochworks Studios](https://sochworks.site/)
 
 VoklFlow turns speech into text at your cursor on Apple silicon Macs and Windows x64. Choose cloud transcription with Groq or run Whisper on your own computer.
 

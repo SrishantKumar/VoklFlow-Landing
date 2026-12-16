@@ -68,7 +68,17 @@ function choosePlatform(platform) {
   for (const element of all('[data-os]')) element.hidden = element.dataset.os !== platform;
 }
 for (const button of all('[data-platform]')) button.onclick = () => choosePlatform(button.dataset.platform);
-if (navigator.userAgent.includes('Windows')) choosePlatform('win');
+// iPadOS can report a desktop Mac user agent. Keep the chooser for touch devices on macOS.
+const desktop = /Windows NT/.test(navigator.userAgent) ? 'win'
+  : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? 'mac' : null;
+if (desktop) {
+  choosePlatform(desktop);
+  const badge = $('.version');
+  const installer = $('[data-installer="' + desktop + '"]');
+  badge.href = installer.href;
+  badge.title = installer.textContent;
+  badge.setAttribute('aria-label', badge.textContent.trim() + ' — ' + installer.textContent);
+}
 
 const format = n => Math.abs(n).toLocaleString('en-US', {maximumFractionDigits:1});
 function calculate() {

@@ -12,7 +12,7 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="valley.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,12 +29,12 @@
 </header>
 <main id="top">
 <section class="hero">
-  <a class="version" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/tag/v1.1.0"><i></i> VoklFlow 1.1.0 is here <span>›</span></a>
+  <a class="version" href="#download" title="Choose a download"><i></i> VoklFlow 1.1.0 is here <span>›</span></a>
   <h1>Your voice, <em>in writing.</em></h1>
   <p class="intro">Hold a key, speak naturally, and release. VoklFlow turns your speech into polished text wherever you type.</p>
   <div class="downloads">
-    <a class="button blue" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
-    <a class="button white" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
+    <a class="button blue" data-installer="mac" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
+    <a class="button white" data-installer="win" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
   </div>
   <p class="compat">Free app <span>·</span> Apple silicon <span>·</span> Windows x64</p>
   <div class="demo" aria-label="Interactive dictation example">
@@ -103,18 +103,18 @@
     <details><summary>What happens to my recordings?</summary><p>Groq receives audio and dictionary hints for transcription. AI editing can send transcripts, dictionary terms, and selected text. Use a fully local Whisper command for offline transcription. Settings, API keys, history, and working files including recordings can remain in plaintext in your home folder under <code>.voklflow</code>. Automatic paste replaces your clipboard.</p></details>
     <details><summary>Does the example on this page use my mic?</summary><p>No. It simulates a dictation using sample text. Click the microphone to replay it or switch styles to compare the results. Only the desktop app records your voice.</p></details>
     <details><summary>Which computers are supported?</summary><p>The Mac build targets Apple silicon. The Windows build targets x64. There’s no Intel Mac or mobile build. The Mac app was launched and tested with simulated audio. The Windows ZIP passed integrity checks, but Windows runtime testing is pending.</p></details>
-    <details><summary>Why do I see a security warning?</summary><p>The Mac package has no Apple notarization, and the Windows build is unsigned. Verify the source and <a href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/tag/v1.1.0">release checksums</a> before opening either file.</p></details>
+    <details><summary>Why do I see a security warning?</summary><p>The Mac package has no Apple notarization, and the Windows build is unsigned. Verify the source and <a href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-SHA256SUMS.txt">download the SHA-256 checksums</a> before opening either file.</p></details>
     <details><summary>Why isn’t text appearing in my app?</summary><p>Look in History for the transcript. If it’s there, check “Paste into the active app” and use “Test paste in 3s” with a blank note. On Mac, confirm Accessibility access. If History is empty, check the microphone, talk key, and speech engine.</p></details>
     <details><summary>How do I change the talk key or quit?</summary><p>Click Talk key in Settings and press your preferred combination. Bound keys may stop typing normally. Closing the window leaves VoklFlow running. Choose Quit from the Mac menu bar or Windows system tray icon.</p></details>
   </div>
 </section>
 <section id="download"><img src="mark.svg" alt="" width="64" height="64"><h2>Give your keyboard <em>a break.</em></h2>
 <div class="downloads">
-    <a class="button blue" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
-    <a class="button white" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
+    <a class="button blue" data-installer="mac" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
+    <a class="button white" data-installer="win" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
   </div>
 
 <p class="compat">v1.1.0 <span>·</span> Apple silicon DMG <span>·</span> Windows x64 ZIP</p><a href="#setup">Read the setup guide ↑</a></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="28" height="28" alt="">VoklFlow</a><span>A product by <a href="https://sochworks.site/">Sochworks Studios ↗</a></span><a href="https://github.com/SrishantKumar/VoklFlow-Landing">GitHub ↗</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="28" height="28" alt="">VoklFlow</a><span>A product by <a href="https://sochworks.site/">Sochworks Studios ↗</a></span><a href="#top">Back to top ↑</a></footer>
 </body></html>
