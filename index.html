@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9fcff">
+<title>VoklFlow — Voice dictation for Mac and Windows</title>
+<meta name="description" content="Hold a key and speak to write in your favorite apps. Download VoklFlow for Apple silicon Macs and Windows x64. Choose Groq or local Whisper.">
+<meta property="og:title" content="VoklFlow — Your voice, in writing.">
+<meta property="og:description" content="Free desktop dictation for Apple silicon Macs and Windows x64.">
+<meta property="og:image" content="https://srishantkumar.github.io/VoklFlow-Landing/preview.jpg">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="valley.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 1c.15 1.35-.45 2.69-1.28 3.6-.88 1-2.1 1.66-3.4 1.54-.16-1.31.47-2.66 1.27-3.5A5.7 5.7 0 0 1 17.1 1ZM21 17c-.54 1.4-1.07 2.39-1.92 3.6-1.09 1.53-2.22 2.56-3.8 2.1-1.65-.53-2.45-1.03-4.3-.39-2.57 1.06-3.47.6-5.1-1.6C3.57 17.5 1.75 12.9 3.66 9.4c1.15-2.12 3.13-3.13 5.3-2.92 1.09.1 2.4.91 3.32.91 1.14 0 2.44-.97 4.01-.97 1.87 0 3.42.72 4.39 2.18-3.98 2.4-3.12 7.01.32 8.4Z"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></g></symbol>
+</svg>
+<header>
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="35" height="35">VoklFlow</a>
+  <nav id="nav"><a href="#features">Features</a><a href="#savings">Time saved</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
+  <a class="nav-download" href="#download">Download <svg><use href="#down"/></svg></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu"><span></span><span></span></button>
+</header>
+<main id="top">
+<section class="hero">
+  <a class="version" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/tag/v1.1.0"><i></i> VoklFlow 1.1.0 is here <span>›</span></a>
+  <h1>Your voice, <em>in writing.</em></h1>
+  <p class="intro">Hold a key, speak naturally, and release. VoklFlow turns your speech into polished text wherever you type.</p>
+  <div class="downloads">
+    <a class="button blue" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
+    <a class="button white" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
+  </div>
+  <p class="compat">Free app <span>·</span> Apple silicon <span>·</span> Windows x64</p>
+  <div class="demo" aria-label="Interactive dictation example">
+    <div class="titlebar"><span class="lights" aria-hidden="true"></span>VoklFlow<button id="replay" aria-label="Replay typing example" title="Replay typing example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button></div>
+    <div class="sound"><div class="wave"></div><button id="speak" title="Play dictation example" aria-label="Play dictation example"><svg><use href="#mic"/></svg></button><div class="wave"></div></div>
+    <div id="transcript">Let’s move the meeting to Friday and send the updated deck to the team.</div>
+    <div class="modes" aria-label="Example output style" role="group">
+      <button aria-pressed="true">Clean</button><button aria-pressed="false">Email</button><button aria-pressed="false">Chat</button><button aria-pressed="false">Notes</button><button aria-pressed="false">Raw</button>
+    </div>
+    <span class="sr" role="status" id="status"></span>
+  </div>
+</section>
+<section class="wrap features" id="features">
+  <p class="eyebrow">Features</p><h2>From a rough thought<br>to the <em>right words.</em></h2>
+  <div class="grid">
+    <article class="example">
+      <div class="art"><div class="said">“Um, coffee at two, actually three, new line, bring the slides.”</div><div class="wrote">Coffee at 3.<br>Bring the slides.<span class="cursor"></span></div></div>
+      <h3>Make corrections as you speak</h3><p>Pause, backtrack, or say “new line.” Clean mode can remove fillers, keep the correction, and add punctuation.</p>
+    </article>
+    <article class="keys">
+      <div class="art"><kbd>⌃<small>control</small></kbd><kbd>⌥<small>option</small></kbd></div>
+      <h3>Hold to talk. Tap twice to lock.</h3><p>Choose a talk key. Hold it for short replies or double-tap to dictate hands-free. Tap once to finish.</p>
+    </article>
+    <article><b class="glyph">Aa</b><h3>Seven writing styles</h3><p>Switch between Clean, Email, Chat, AI prompt, Notes, Custom, and Raw. With Groq, select a draft and say “Hey VoklFlow, make this formal.”</p></article>
+    <article><b class="glyph">/</b><h3>Your personal dictionary</h3><p>Teach VoklFlow how you spell names and jargon. Turn “my booking link” into a full URL with Snippets.</p></article>
+    <article><b class="glyph"><svg><use href="#mic"/></svg></b><h3>Choose how you dictate</h3><p>Select a mic and language or use auto-detection. Run Whisper locally or use Groq in the cloud. Revisit past text in History.</p></article>
+  </div>
+</section>
+<section class="saving" id="savings"><div class="wrap split">
+  <div><p class="eyebrow">Time saved</p><h2>How much time<br>could you <em>get back?</em></h2>
+  <p>Compare typing and dictating the same number of words. Adjust the example to match your day.</p>
+  <strong id="hours">100</strong> <span class="units">hours per year</span>
+  <p id="days" aria-live="polite"></p></div>
+  <div class="calculator">
+    <label for="words">Words per workday <output for="words">1,500</output></label><input id="words" type="range" min="100" max="5000" step="100" value="1500">
+    <label for="typing">Typing speed <output for="typing">40 wpm</output></label><input id="typing" type="range" min="10" max="160" step="5" value="40">
+    <label for="voice">Dictation speed <output for="voice">120 wpm</output></label><input id="voice" type="range" min="30" max="220" step="5" value="120">
+    <label for="workdays">Workdays per year <output for="workdays">240</output></label><input id="workdays" type="range" min="1" max="365" value="240">
+    <details><summary>How we calculate this</summary><p>Daily words ÷ words per minute gives minutes spent writing. We subtract dictation time from typing time, multiply by workdays, then divide by 60. This is an estimate before any extra editing or processing time. The app uses a fixed 40 wpm typing baseline.</p></details>
+  </div>
+</div></section>
+<section class="wrap setup" id="setup">
+  <p class="eyebrow">First-time setup</p><h2>Your first <em>dictation.</em></h2>
+  <div class="platforms" role="group" aria-label="Installation platform"><button aria-pressed="true" data-platform="mac"><svg><use href="#apple"/></svg>macOS</button><button data-platform="win" aria-pressed="false"><svg><use href="#windows"/></svg>Windows</button></div>
+  <div class="guide">
+    <ol>
+      <li><h3>Install VoklFlow</h3><p data-os="mac">On an Apple silicon Mac, open <b>VoklFlow-macOS.dmg</b>, drag VoklFlow into Applications, and launch it there. The app is ad hoc signed and hasn’t been notarized by Apple.</p><p data-os="win" hidden>On Windows x64, extract <b>VoklFlow-Windows.zip</b> completely. Run <b>VoklFlow.exe</b> from the extracted folder and keep the other files beside it. The executable is unsigned.</p></li>
+      <li><h3>Allow microphone access</h3><p data-os="mac">Open Settings in VoklFlow and click Grant access. Under System Settings → Privacy &amp; Security, enable Microphone and Accessibility for VoklFlow. Reopen the app if needed.</p><p data-os="win" hidden>In Windows Settings, open Privacy &amp; security → Microphone. Allow desktop apps to access the microphone. Pick your input device in VoklFlow Settings.</p></li>
+      <li><h3>Choose a speech engine</h3><p>For cloud transcription, select Cloud Whisper via Groq and paste a key from the <a href="https://console.groq.com/keys">Groq Console</a> into Settings. For offline use, install whisper.cpp and a model, then enter your <a href="#local-whisper">Local Whisper command</a>.</p></li>
+      <li><h3>Try it in a blank note</h3><p>Leave automatic paste on. Focus a note, hold <b data-os="mac">Left Control + Left Option</b><b data-os="win" hidden>Left Ctrl + Left Alt</b>, and say “Meeting notes, new line, review the draft.” Release the keys to paste.</p></li>
+    </ol>
+    <div class="preview"><img src="app.webp" alt="VoklFlow home screen with writing styles, usage statistics and dictation history" width="800" height="554"></div>
+  </div>
+</section>
+<section class="wrap faq" id="faq">
+  <div><p class="eyebrow">FAQ</p><h2>Good to <em>know.</em></h2></div>
+  <div>
+    <details><summary>Is VoklFlow free?</summary><p>Yes. The app has no subscription. Groq uses your own API key and its limits and pricing depend on your plan. Local Whisper uses your computer and requires a separate model.</p></details>
+    <details id="local-whisper"><summary>How do I set up Local Whisper?</summary>
+    <p>Install <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> and download a compatible model, such as ggml-base.en.bin for English. In Settings, select Local Whisper. Paste the command for your platform into Local command and adjust the executable and model paths.</p>
+    <b>macOS</b>
+    <pre><code>/opt/homebrew/bin/whisper-cli -m "$HOME/whisper/ggml-base.en.bin" -f "{file}" -nt -np</code></pre>
+    <b>Windows</b>
+    <pre><code>"C:&#92;whisper&#92;whisper-cli.exe" -m "%USERPROFILE%&#92;whisper&#92;ggml-base.en.bin" -f "{file}" -nt -np</code></pre>
+    <p>Keep the quoted <code>{file}</code> placeholder. VoklFlow replaces it with the path to your recording. Only run commands you trust. AI rewriting and Command Mode need Groq.</p></details>
+    <details><summary>What happens to my recordings?</summary><p>Groq receives audio and dictionary hints for transcription. AI editing can send transcripts, dictionary terms, and selected text. Use a fully local Whisper command for offline transcription. Settings, API keys, history, and working files including recordings can remain in plaintext in your home folder under <code>.voklflow</code>. Automatic paste replaces your clipboard.</p></details>
+    <details><summary>Does the example on this page use my mic?</summary><p>No. It simulates a dictation using sample text. Click the microphone to replay it or switch styles to compare the results. Only the desktop app records your voice.</p></details>
+    <details><summary>Which computers are supported?</summary><p>The Mac build targets Apple silicon. The Windows build targets x64. There’s no Intel Mac or mobile build. The Mac app was launched and tested with simulated audio. The Windows ZIP passed integrity checks, but Windows runtime testing is pending.</p></details>
+    <details><summary>Why do I see a security warning?</summary><p>The Mac package has no Apple notarization, and the Windows build is unsigned. Verify the source and <a href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/tag/v1.1.0">release checksums</a> before opening either file.</p></details>
+    <details><summary>Why isn’t text appearing in my app?</summary><p>Look in History for the transcript. If it’s there, check “Paste into the active app” and use “Test paste in 3s” with a blank note. On Mac, confirm Accessibility access. If History is empty, check the microphone, talk key, and speech engine.</p></details>
+    <details><summary>How do I change the talk key or quit?</summary><p>Click Talk key in Settings and press your preferred combination. Bound keys may stop typing normally. Closing the window leaves VoklFlow running. Choose Quit from the Mac menu bar or Windows system tray icon.</p></details>
+  </div>
+</section>
+<section id="download"><img src="mark.svg" alt="" width="64" height="64"><h2>Give your keyboard <em>a break.</em></h2>
+<div class="downloads">
+    <a class="button blue" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
+    <a class="button white" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.1.0/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
+  </div>
+
+<p class="compat">v1.1.0 <span>·</span> Apple silicon DMG <span>·</span> Windows x64 ZIP</p><a href="#setup">Read the setup guide ↑</a></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="28" height="28" alt="">VoklFlow</a><span>A product by <a href="https://sochworks.site/">Sochworks Studios ↗</a></span><a href="https://github.com/SrishantKumar/VoklFlow-Landing">GitHub ↗</a></footer>
+</body></html>
