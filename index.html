@@ -4,11 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9fcff">
-<title>VoklFlow — Voice dictation for Mac and Windows</title>
-<meta name="description" content="Drag the floating mic to dictate into chats, notes and emails. Hold Space on Mac to speak. Download VoklFlow for Apple silicon Macs and Windows x64. Choose Groq or local Whisper.">
-<meta property="og:title" content="VoklFlow — Your voice, in writing.">
-<meta property="og:description" content="Meet the movable mic in VoklFlow 1.2.3 for Apple silicon Macs and Windows x64.">
-<meta property="og:image" content="https://srishantkumar.github.io/VoklFlow-Landing/preview.jpg">
+<title>VoklFlow — Free Voice Dictation for Mac and Windows</title>
+<meta name="description" content="Your voice in writing. VoklFlow is a free dictation app for Mac and Windows. Speak into chats, notes and emails with local Whisper or Groq cloud transcription.">
+<meta name="keywords" content="VoklFlow, free Wispr Flow alternative, whisper flow alternative free, voice typing for Mac, Windows dictation, offline Whisper transcription">
+<meta name="author" content="Sochworks Studios">
+<meta name="application-name" content="VoklFlow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://srishantkumar.github.io/VoklFlow-Landing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoklFlow">
+<meta property="og:url" content="https://srishantkumar.github.io/VoklFlow-Landing/">
+<meta property="og:title" content="VoklFlow — Your voice in writing.">
+<meta property="og:description" content="Dictate directly into chats, notes and emails on Mac and Windows. Use local Whisper offline or connect to Groq. VoklFlow is free to download.">
+<meta property="og:image" content="https://srishantkumar.github.io/VoklFlow-Landing/preview.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoklFlow — Your voice in writing. Free dictation for Mac and Windows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VoklFlow — Your voice in writing.">
+<meta name="twitter:description" content="Free dictation for Mac and Windows. Speak into chats, notes and emails with local Whisper or Groq.">
+<meta name="twitter:image" content="https://srishantkumar.github.io/VoklFlow-Landing/preview.jpg?v=2">
+<meta name="twitter:image:alt" content="VoklFlow — Your voice in writing. Free dictation for Mac and Windows.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VoklFlow",
+  "url": "https://srishantkumar.github.io/VoklFlow-Landing/",
+  "description": "VoklFlow turns speech into text at your cursor in chats, notes and emails. Use a movable microphone or a keyboard shortcut with local Whisper or Groq.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Voice dictation",
+  "operatingSystem": ["macOS (Apple silicon)", "Windows (x64)"],
+  "softwareVersion": "1.2.3",
+  "image": "https://srishantkumar.github.io/VoklFlow-Landing/preview.jpg?v=2",
+  "screenshot": "https://srishantkumar.github.io/VoklFlow-Landing/app.png",
+  "downloadUrl": "https://srishantkumar.github.io/VoklFlow-Landing/#download",
+  "publisher": {"@type": "Organization", "name": "Sochworks Studios", "url": "https://sochworks.site/"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="valley.webp" as="image">
 <link rel="stylesheet" href="style.css?v=123">
@@ -30,8 +64,8 @@
 <main id="top">
 <section class="hero">
   <a class="version" href="#download" title="Choose a download"><i></i> VoklFlow 1.2.3 is here <span>›</span></a>
-  <h1>Your voice, <em>in writing.</em></h1>
-  <p class="intro">Move the mic wherever you like. Speak, and your words appear at the cursor in chats, notes and emails.</p>
+  <h1>Your voice <em>in writing.</em></h1>
+  <p class="intro">VoklFlow is a free dictation app for Mac and Windows. Speak and your words appear at the cursor in chats, notes and emails.</p>
   <div class="downloads">
     <a class="button blue" data-installer="mac" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.2.3/VoklFlow-macOS.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
     <a class="button white" data-installer="win" href="https://github.com/SrishantKumar/VoklFlow-Landing/releases/download/v1.2.3/VoklFlow-Windows.zip"><svg><use href="#windows"/></svg>Download for Windows</a>
@@ -112,6 +146,7 @@
   <div><p class="eyebrow">FAQ</p><h2>Good to <em>know.</em></h2></div>
   <div>
     <details><summary>Is VoklFlow free?</summary><p>Yes. The app has no subscription. Groq uses your own API key and its limits and pricing depend on your plan. Local Whisper uses your computer and requires a separate model.</p></details>
+    <details><summary>Is VoklFlow a free alternative to Wispr Flow?</summary><p>Yes, if you want voice typing on an Apple silicon Mac or a Windows x64 PC. VoklFlow has no subscription. You can <a href="#local-whisper">run Whisper offline</a> or bring your own Groq API key for cloud transcription. Groq’s usage limits and charges may apply.</p></details>
     <details id="local-whisper"><summary>How do I set up Local Whisper?</summary>
     <p>Install <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> and download a compatible model, such as ggml-base.en.bin for English. In Settings, select Local Whisper. Paste the command for your platform into Local command and adjust the executable and model paths.</p>
     <b>macOS</b>
