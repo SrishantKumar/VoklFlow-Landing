@@ -53,7 +53,7 @@ em{font-family:Georgia,"Times New Roman",serif;color:var(--blue);font-weight:400
 .wave{width:36%;height:74px;gap:3px;mask-image:linear-gradient(to right,transparent,#000 88%)}
 .wave:last-child{transform:scaleX(-1)}
 .wave i{flex:1;min-width:1px;border-radius:10px;background:#1685ff}
-.playing i{animation:level .45s ease-in-out infinite alternate}
+.playing .wave i{animation:level .45s ease-in-out infinite alternate}
 @keyframes level{from{transform:scaleY(.35)}to{transform:scaleY(1.2)}}
 #transcript{font-size:1.24rem;letter-spacing:-.024em;line-height:1.42;min-height:3em;max-width:460px;margin:0 auto 20px;text-wrap:balance;white-space:pre-line}
 #transcript:after,.cursor{content:'';display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-.14em;margin-left:3px}
@@ -169,4 +169,70 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5fb;border-radius
  .intro{margin:14px auto 21px}
  .demo{margin-top:36px;padding-bottom:20px}
  .sound{margin:4px 0 14px}
+}
+
+/* A draggable preview of the desktop microphone. */
+.showcase{margin:52px 0 18px;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:5%;text-align:left;padding:32px;background:linear-gradient(135deg,#f7faff,#eaf3ff)}
+.explain{padding:12px}
+.explain h3{font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.07;letter-spacing:-.04em}
+.explain p:not(.eyebrow){margin-top:14px}
+.explain a{display:inline-block;color:#075ccc;font-weight:600;margin-top:20px}
+.showcase + .grid{margin-top:0}
+.practice{min-width:0}
+.practice>p{font-size:.83rem;text-align:center;margin-top:12px}
+.desk{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;height:310px;background:#f6fbff url(valley.webp) center bottom/cover;box-shadow:inset 0 0 0 1px #061e5312}
+.paper{position:absolute;left:9%;top:14%;width:82%;height:63%;background:#ffffffed;border-radius:15px;box-shadow:0 10px 30px #05205522;padding:24px}
+.paper strong{letter-spacing:-.035em;font-size:1.42rem}
+.paper p{margin-top:8px}
+.paper p:after{content:'';display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-.12em}
+.mini{position:absolute;left:calc(50% - 92px);top:69%;display:flex;align-items:center;width:184px;height:50px;padding:6px;border-radius:30px;background:#141b28;color:white;box-shadow:0 10px 24px #0b204b4a,inset 0 0 0 1px #ffffff45;user-select:none}
+#try-mic{display:flex;align-items:center;gap:9px;flex:1;font-size:.82rem;font-weight:500}
+.orb{display:grid;place-items:center;width:38px;height:38px;background:linear-gradient(145deg,#51caff,#1685fa 56%,#244fd8);border-radius:50%;font-size:1rem}
+#move{display:grid;place-items:center;width:35px;height:38px;color:#b6c7dc;touch-action:none;cursor:grab;border-radius:20px}
+#move svg{width:12px;height:18px}
+#move:is(:hover,:focus-visible){color:white;background:#ffffff20}
+#move:active{cursor:grabbing}
+.bars{display:none;align-items:center;gap:2px;height:26px}
+.bars i{width:2px;height:10px;border-radius:4px;background:white}
+.bars i:nth-child(2){height:17px;animation-delay:-.18s}
+.bars i:nth-child(3){height:23px;animation-delay:-.27s}
+.bars i:nth-child(4){height:13px;animation-delay:-.12s}
+.bars i:nth-child(5){height:18px;animation-delay:-.33s}
+.bars i:nth-child(6){animation-delay:-.22s}
+.playing #speak svg,.mini[data-phase] .orb svg{display:none}
+.playing #speak .bars,.mini[data-phase] .bars{display:flex}
+.keys kbd{width:min(85%,300px);height:76px;place-items:center;align-content:center;font-size:1.2rem;letter-spacing:.025em}
+@media(max-width:760px){
+ .showcase{grid-template-columns:1fr;padding:18px;gap:24px;margin-top:34px}
+ .explain{padding:6px}
+ .desk{height:268px}
+ .paper{padding:18px}
+ .paper strong{font-size:1.2rem}
+ .paper p{font-size:.92rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero>.version,.hero>h1,.intro,.hero>.downloads,.hero>.compat,.demo{animation:arrive .68s cubic-bezier(.2,.75,.22,1) backwards}
+ .hero>h1{animation-delay:60ms}.intro{animation-delay:115ms}.hero>.downloads,.hero>.compat{animation-delay:165ms}.demo{animation-delay:225ms}
+ .playing #speak{animation:pulse 1.1s ease-out 2}
+ .playing .bars i,.mini[data-phase] i{animation-name:level;animation-duration:.32s;animation-iteration-count:infinite;animation-direction:alternate}
+ .mini[data-phase=busy] i{height:14px;animation-duration:.55s}
+ .entered{animation:arrive .75s cubic-bezier(.18,.77,.24,1) backwards}
+ .entered .wrote{animation:arrive .5s .45s backwards}
+ .entered kbd{animation:press-key 1.6s .35s ease-in-out 2}
+ .entered .cursor,.paper p:after{animation:caret 1s steps(1) 4}
+ .version i{animation:announce 1.85s ease-out 2}
+ @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes pulse{to{box-shadow:0 0 0 19px #237cff00,0 6px 20px #0667fc36}}
+ @keyframes announce{to{box-shadow:0 0 0 12px #237cff00}}
+ @keyframes caret{50%{opacity:0}}
+ @keyframes press-key{25%,66%{transform:translateY(6px);box-shadow:0 2px 0 #acbbce,0 5px 8px #3849641a;color:var(--blue)}}
+}
+#motion{display:none;position:absolute;right:27px;padding:9px;color:#546784;border-radius:50%}
+#motion:hover{background:#e4eeff}
+#speak .bars{transform:scale(1.55)}
+@media(prefers-reduced-motion:no-preference){
+ #motion{display:block}
+ .sound:not(.playing) .wave i{animation:drift 1.8s ease-in-out infinite alternate}
+ .demo:is(.paused,.offscreen) .sound *{animation-play-state:paused!important}
+ @keyframes drift{from{transform:scaleY(.6)}to{transform:scaleY(1.04)}}
 }

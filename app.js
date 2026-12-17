@@ -106,3 +106,76 @@ function revealGuide() {
 window.addEventListener('hashchange', revealGuide);
 $('a[href="#local-whisper"]').addEventListener('click', () => { $('#local-whisper').open = true; });
 revealGuide();
+
+// This is a local illustration. No microphone or system-wide key listener.
+const desk = $('.desk'), mini = $('.mini'), grip = $('#move');
+function place(x, y) {
+  const clamp = (value, max) => Math.max(0, Math.min(max, value));
+  mini.style.left = clamp(x, desk.clientWidth - mini.offsetWidth) + 'px';
+  mini.style.top = clamp(y, desk.clientHeight - mini.offsetHeight) + 'px';
+}
+let grab;
+grip.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  grip.setPointerCapture(event.pointerId);
+  const rect = mini.getBoundingClientRect();
+  grab = {x:event.clientX - rect.left, y:event.clientY - rect.top};
+};
+grip.onpointermove = event => {
+  if (!grab || !grip.hasPointerCapture(event.pointerId)) return;
+  const rect = desk.getBoundingClientRect();
+  place(event.clientX - rect.left - grab.x, event.clientY - rect.top - grab.y);
+};
+grip.onlostpointercapture = () => { grab = null; };
+grip.onkeydown = event => {
+  const step = {ArrowLeft:[-12,0], ArrowRight:[12,0], ArrowUp:[0,-12], ArrowDown:[0,12]}[event.key];
+  if (!Array.isArray(step)) return;
+  event.preventDefault();
+  place(mini.offsetLeft + step[0], mini.offsetTop + step[1]);
+};
+new ResizeObserver(() => {
+  if (mini.style.left) place(mini.offsetLeft, mini.offsetTop);
+}).observe(desk);
+
+let timer;
+function sample(phase) {
+  clearTimeout(timer);
+  const draft = $('#draft'), label = $('#mic-label');
+  if (!phase) {
+    delete mini.dataset.phase;
+    label.textContent = 'Dictate';
+    draft.textContent = 'Let’s meet at three.';
+    return;
+  }
+  mini.dataset.phase = phase;
+  const listening = phase === 'listening';
+  label.textContent = listening ? 'Listening…' : 'Transcribing…';
+  draft.textContent = '';
+  timer = setTimeout(() => sample(listening ? 'busy' : null), listening ? 1800 : 760);
+}
+$('#try-mic').onclick = () => sample('listening');
+reduced.addEventListener('change', () => {
+  if (reduced.matches) sample(null);
+});
+const observer = new IntersectionObserver(entries => {
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    observer.unobserve(target);
+    if (reduced.matches) continue;
+    if (target === $('.demo')) play(currentStyle);
+    else if (target === desk) sample('listening');
+    else target.classList.add('entered');
+  }
+}, {threshold:0.18});
+all('.demo,.desk,.features>h2,.grid article,.split>div,.guide>*,.faq>div,#download h2').forEach(el => observer.observe(el));
+
+const demo = $('.demo'), motion = $('#motion');
+motion.onclick = () => {
+  const paused = demo.classList.toggle('paused');
+  motion.title = paused ? 'Resume waveform' : 'Pause waveform';
+  motion.setAttribute('aria-label', motion.title);
+  motion.querySelector('path').setAttribute('d', paused ? 'M7 4v16l13-8z' : 'M6 5h4v14H6zm8 0h4v14h-4z');
+};
+new IntersectionObserver(([entry]) => {
+  demo.classList.toggle('offscreen', !entry.isIntersecting);
+}).observe(demo);

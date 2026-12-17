@@ -8,6 +8,9 @@ This repository contains the responsive product website and hosts desktop downlo
 
 ## Website
 
+- Drag the sample floating mic with the six-dot grip or use the arrow keys. Click the mic to see the listening, transcription and insertion states.
+- Hold Space with the floating mic open in the macOS app to dictate. Quick taps still type spaces. Windows users can hold Left Ctrl + Left Alt.
+- The page respects Reduce Motion and plays its examples once as they enter view.
 - Compare five sample writing styles. The demo uses preset text and never accesses your microphone.
 - Estimate annual time savings from words per day, typing speed, dictation speed, and workdays. The estimate excludes extra editing and processing time.
 - Follow platform-specific [first-run instructions](https://srishantkumar.github.io/VoklFlow-Landing/#setup), including microphone permissions and speech engine configuration.
